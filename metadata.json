@@ -1,0 +1,6 @@
+{
+  "name": "Pyrexia",
+  "description": "Nursing exam preparation app for NORCET, RRB, ESIC, DSSSB, and CHO with mock tests, clinical rationales, high-yield notes, video lectures, and live admin content management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,198 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Privileged admin user allowlist document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["ADMIN"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" }
+      },
+      "required": ["role", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private student profile, plan status, and aggregate study metrics.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "targetExam": { "type": "string", "enum": ["ALL", "NORCET", "RRB", "ESIC", "DSSSB", "CHO"] },
+        "planTier": { "type": "string", "enum": ["FREE", "PRO"] },
+        "totalSolved": { "type": "integer" },
+        "totalCorrect": { "type": "integer" },
+        "testsTaken": { "type": "integer" },
+        "studyStreakDays": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "planTier", "totalSolved", "totalCorrect", "testsTaken", "studyStreakDays", "createdAt", "updatedAt"]
+    },
+    "Question": {
+      "title": "Question",
+      "description": "Nursing competitive exam MCQ with 4 options and clinical rationale.",
+      "type": "object",
+      "properties": {
+        "subject": { "type": "string" },
+        "examTag": { "type": "string", "enum": ["ALL", "NORCET", "RRB", "ESIC", "DSSSB", "CHO"] },
+        "questionText": { "type": "string" },
+        "options": { "type": "array" },
+        "correctIndex": { "type": "integer" },
+        "rationale": { "type": "string" },
+        "accessTier": { "type": "string", "enum": ["FREE", "PRO"] },
+        "testId": { "type": "string" },
+        "difficulty": { "type": "string", "enum": ["EASY", "MEDIUM", "HARD"] },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" }
+      },
+      "required": ["subject", "examTag", "questionText", "options", "correctIndex", "rationale", "accessTier", "published", "createdAt", "updatedAt"]
+    },
+    "MockTest": {
+      "title": "MockTest",
+      "description": "Structured full or subject-wise nursing mock test metadata.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "examTag": { "type": "string", "enum": ["ALL", "NORCET", "RRB", "ESIC", "DSSSB", "CHO"] },
+        "durationMinutes": { "type": "integer" },
+        "questionCount": { "type": "integer" },
+        "negativeMarking": { "type": "boolean" },
+        "accessTier": { "type": "string", "enum": ["FREE", "PRO"] },
+        "description": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" }
+      },
+      "required": ["title", "subject", "examTag", "durationMinutes", "questionCount", "negativeMarking", "accessTier", "description", "published", "createdAt", "updatedAt"]
+    },
+    "StudyNote": {
+      "title": "StudyNote",
+      "description": "High-yield nursing revision note and clinical sheet.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "examTag": { "type": "string", "enum": ["ALL", "NORCET", "RRB", "ESIC", "DSSSB", "CHO"] },
+        "summary": { "type": "string" },
+        "content": { "type": "string" },
+        "accessTier": { "type": "string", "enum": ["FREE", "PRO"] },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" }
+      },
+      "required": ["title", "subject", "examTag", "summary", "content", "accessTier", "published", "createdAt", "updatedAt"]
+    },
+    "VideoLecture": {
+      "title": "VideoLecture",
+      "description": "Structured nursing video lecture metadata.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "examTag": { "type": "string", "enum": ["ALL", "NORCET", "RRB", "ESIC", "DSSSB", "CHO"] },
+        "durationLabel": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "description": { "type": "string" },
+        "accessTier": { "type": "string", "enum": ["FREE", "PRO"] },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" }
+      },
+      "required": ["title", "subject", "examTag", "durationLabel", "videoUrl", "description", "accessTier", "published", "createdAt", "updatedAt"]
+    },
+    "Flashcard": {
+      "title": "Flashcard",
+      "description": "High-yield revision flashcard for rapid recall.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string" },
+        "front": { "type": "string" },
+        "back": { "type": "string" },
+        "keyPoint": { "type": "string" },
+        "accessTier": { "type": "string", "enum": ["FREE", "PRO"] },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" }
+      },
+      "required": ["category", "front", "back", "keyPoint", "accessTier", "published", "createdAt", "updatedAt"]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "Student-saved question bookmark under user private subcollection.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "questionId": { "type": "string" },
+        "subject": { "type": "string" },
+        "questionPreview": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "questionId", "subject", "questionPreview", "createdAt", "updatedAt"]
+    },
+    "TestAttempt": {
+      "title": "TestAttempt",
+      "description": "Completed immutable mock test attempt record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "testId": { "type": "string" },
+        "testTitle": { "type": "string" },
+        "subject": { "type": "string" },
+        "totalQuestions": { "type": "integer" },
+        "correctCount": { "type": "integer" },
+        "wrongCount": { "type": "integer" },
+        "skippedCount": { "type": "integer" },
+        "marksObtained": { "type": "number" },
+        "maxMarks": { "type": "number" },
+        "accuracyPercent": { "type": "number" },
+        "negativeMarking": { "type": "boolean" },
+        "durationSeconds": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "testId", "testTitle", "subject", "totalQuestions", "correctCount", "wrongCount", "skippedCount", "marksObtained", "maxMarks", "accuracyPercent", "negativeMarking", "durationSeconds", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role allowlist documents."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private student profiles and study metrics."
+    },
+    "/users/{userId}/bookmarks/{questionId}": {
+      "schema": { "$ref": "#/entities/Bookmark" },
+      "description": "Saved MCQ bookmarks per user."
+    },
+    "/users/{userId}/test_attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/TestAttempt" },
+      "description": "Immutable completed mock test attempts per user."
+    },
+    "/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/Question" },
+      "description": "Global nursing MCQ bank managed by admins."
+    },
+    "/tests/{testId}": {
+      "schema": { "$ref": "#/entities/MockTest" },
+      "description": "Mock test series catalog managed by admins."
+    },
+    "/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/StudyNote" },
+      "description": "High-yield nursing study notes managed by admins."
+    },
+    "/videos/{videoId}": {
+      "schema": { "$ref": "#/entities/VideoLecture" },
+      "description": "Nursing video lectures managed by admins."
+    },
+    "/flashcards/{cardId}": {
+      "schema": { "$ref": "#/entities/Flashcard" },
+      "description": "Flip-card revision items managed by admins."
+    }
+  }
+}
